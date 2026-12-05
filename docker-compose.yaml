@@ -50,6 +50,16 @@ services:
       - "8123:8123"
     volumes:
       - ./clickhouse/init.sql:/docker-entrypoint-initdb.d/init.sql
+  reports-api:
+    build: ./reports-api
+    ports:
+      - "8000:8000"
+    environment:
+      CLICKHOUSE_URL: http://clickhouse:8123
+      CLICKHOUSE_USER: default
+      CLICKHOUSE_PASSWORD: clickhouse
+    depends_on:
+      - clickhouse
   airflow:
     image: apache/airflow:2.8.4
     ports:
