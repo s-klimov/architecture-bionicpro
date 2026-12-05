@@ -16,6 +16,7 @@ services:
     environment:
       KEYCLOAK_ADMIN: admin
       KEYCLOAK_ADMIN_PASSWORD: admin
+      KC_HOSTNAME: localhost
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak_db:5432/keycloak_db
       KC_DB_USERNAME: keycloak_user
@@ -58,8 +59,10 @@ services:
       CLICKHOUSE_URL: http://clickhouse:8123
       CLICKHOUSE_USER: default
       CLICKHOUSE_PASSWORD: clickhouse
+      KEYCLOAK_URL: http://keycloak:8080
     depends_on:
       - clickhouse
+      - keycloak
   airflow:
     image: apache/airflow:2.8.4
     ports:

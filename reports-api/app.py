@@ -11,6 +11,7 @@ app = Flask(__name__)
 CLICKHOUSE_URL = os.environ.get("CLICKHOUSE_URL", "http://clickhouse:8123")
 CLICKHOUSE_USER = os.environ.get("CLICKHOUSE_USER", "default")
 CLICKHOUSE_PASSWORD = os.environ.get("CLICKHOUSE_PASSWORD", "clickhouse")
+KEYCLOAK_URL = os.environ.get("KEYCLOAK_URL", "http://keycloak:8080")
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 USER_RE = re.compile(r"^[a-zA-Z0-9_]+$")
 
@@ -21,6 +22,24 @@ def add_cors(response):
     response.headers["Access-Control-Allow-Headers"] = "Authorization, Content-Type"
     response.headers["Access-Control-Allow-Methods"] = "GET, OPTIONS"
     return response
+
+
+def current_username(auth_header):
+    userinfo_url = KEYCLOAK_URL + "/realms/reports-realm/protocol/openid-connect/userinfo"
+    info_request = urllib.request.Request(
+        userinfo_url,
+        headers={
+            "Authorization": auth_header,
+            # Токен выдан на localhost, Keycloak сверяет этот адрес.
+            "Host": "localhost:8080",
+        },
+    )
+    try:
+        with urllib.request.urlopen(info_request, timeout=5) as response:
+            payload = json.loads(response.read().decode())
+            return payload.get("preferred_username")
+    except Exception:
+        return None
 
 
 def clickhouse_json(sql):
@@ -43,12 +62,23 @@ def reports_options():
 
 @app.route("/reports", methods=["GET"])
 def reports():
-    username = request.args.get("username", "")
+    auth_header = request.headers.get("Authorization", "")
+    if not auth_header.startswith("Bearer "):
+        return jsonify({"error": "Нужна аутентификация"}), 401
+
+    username = current_username(auth_header)
+    if not username:
+        return jsonify({"error": "Нужна аутентификация"}), 401
+
+    requested_user = request.args.get("username", "")
     date_from = request.args.get("date_from", "")
     date_to = request.args.get("date_to", "")
 
-    if not USER_RE.match(username) or not DATE_RE.match(date_from) or not DATE_RE.match(date_to):
+    if not USER_RE.match(requested_user) or not DATE_RE.match(date_from) or not DATE_RE.match(date_to):
         return jsonify({"error": "Нужны username и период date_from, date_to"}), 400
+
+    if requested_user != username:
+        return jsonify({"error": "Можно получить только свой отчёт"}), 403
 
     if date_from > date_to:
         return jsonify({"error": "Дата начала позже даты конца"}), 400
@@ -80,7 +110,7 @@ def reports():
             movements,
             avg_signal
         FROM user_reports
-        WHERE username = '{username}'
+        WHERE username = '{requested_user}'
           AND report_date >= '{date_from}'
           AND report_date <= '{date_to}'
         ORDER BY report_date
