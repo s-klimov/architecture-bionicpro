@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="draw.io" version="22.1.0" type="device">
+  <diagram id="bionicpro-reports" name="Отчёты">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BionicPRO — отчёты (C4, контейнеры)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="700" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user" value="Пользователь&lt;br&gt;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#06315C;fontColor=#ffffff;fontSize=14;fontStyle=1;fontFamily=Helvetica;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app" value="&lt;b&gt;Приложение&lt;/b&gt;&lt;br&gt;[Container: Android]&lt;br&gt;Кнопка отчёта" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="150" width="200" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="api" value="&lt;b&gt;API&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;GET /reports&lt;br&gt;Только свой отчёт,&lt;br&gt;без расчётов на лету" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="540" y="140" width="230" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ch" value="&lt;b&gt;ClickHouse&lt;/b&gt;&lt;br&gt;[Container: OLAP]&lt;br&gt;Витрина user_reports&lt;br&gt;по пользователю и дате" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="860" y="130" width="240" height="170" as="geometry" />
+        </mxCell>
+
+        <mxCell id="crm" value="CRM&lt;br&gt;[Software System]&lt;br&gt;Клиенты" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#1A1A1A;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="430" width="180" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="telemetry" value="База телеметрии&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;Сигналы протезов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#1A1A1A;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="260" y="430" width="220" height="100" as="geometry" />
+        </mxCell>
+
+        <mxCell id="airflow" value="&lt;b&gt;Airflow&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;ETL раз в сутки:&lt;br&gt;CRM + телеметрия → витрина" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="560" y="420" width="250" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="&lt;b&gt;Решение&lt;/b&gt;&lt;br&gt;Airflow раз в сутки забирает клиентов из CRM и телеметрию, группирует их по пользователю и записывает витрину в ClickHouse. API только читает эту витрину и отдаёт отчёт за дни, которые Airflow уже обработал." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="620" width="1060" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="вход" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="GET /reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="api">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="чтение витрины" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="ch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="клиенты" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="crm" target="airflow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="сигналы" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="telemetry" target="airflow">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="витрина по расписанию" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="airflow" target="ch">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

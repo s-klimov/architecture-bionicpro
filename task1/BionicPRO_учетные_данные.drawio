@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="draw.io" version="22.1.0" type="device">
+  <diagram id="bionicpro-accounts" name="Учётные данные">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1680" pageHeight="980" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="title" value="BionicPRO — учётные данные (C4, контейнеры)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="700" height="32" as="geometry" />
+        </mxCell>
+
+        <mxCell id="boundary" value="Страна представительства" style="rounded=0;whiteSpace=wrap;html=1;dashed=1;dashPattern=8 4;fillColor=none;strokeColor=#666666;fontSize=14;fontStyle=1;fontFamily=Helvetica;verticalAlign=bottom;align=left;spacingLeft=12;spacingBottom=8;" vertex="1" parent="1">
+          <mxGeometry x="500" y="70" width="680" height="560" as="geometry" />
+        </mxCell>
+
+        <mxCell id="user" value="Пользователь&lt;br&gt;[Person]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#06315C;fontColor=#ffffff;fontSize=14;fontStyle=1;fontFamily=Helvetica;arcSize=20;" vertex="1" parent="1">
+          <mxGeometry x="40" y="220" width="160" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="app" value="&lt;b&gt;Приложение&lt;/b&gt;&lt;br&gt;[Container: Android]&lt;br&gt;Вход и отчёты.&lt;br&gt;Токенов IdP нет" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="250" y="180" width="210" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="bff" value="&lt;b&gt;BFF&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;Вход за приложение.&lt;br&gt;Хранит access и refresh,&lt;br&gt;отдаёт cookie-сессию" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="540" y="180" width="250" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="keycloak" value="&lt;b&gt;Keycloak страны&lt;/b&gt;&lt;br&gt;[Container]&lt;br&gt;Единый вход.&lt;br&gt;Запрашивает учётную запись&lt;br&gt;у внешнего IdP. PKCE" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="860" y="160" width="270" height="160" as="geometry" />
+        </mxCell>
+
+        <mxCell id="db" value="&lt;b&gt;Локальная база&lt;/b&gt;&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;Персональные и&lt;br&gt;медицинские данные&lt;br&gt;только этой страны" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#1168BD;strokeColor=#0D5091;fontColor=#ffffff;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="860" y="420" width="250" height="150" as="geometry" />
+        </mxCell>
+
+        <mxCell id="idp1" value="Внешний IdP страны&lt;br&gt;[Software System]&lt;br&gt;Учётная запись,&lt;br&gt;например Госуслуги" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#1A1A1A;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="120" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="idp2" value="Другой внешний IdP&lt;br&gt;[Software System]&lt;br&gt;Учётная запись&lt;br&gt;другой страны" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6E6E6;strokeColor=#666666;fontColor=#1A1A1A;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="270" width="230" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="note" value="&lt;b&gt;Решение&lt;/b&gt;&lt;br&gt;Вход везде одинаковый: приложение обращается к Keycloak своей страны, а тот запрашивает учётную запись у внешнего IdP (в другой стране — у своего IdP). Персональные и медицинские данные хранятся только в локальной базе страны, а access- и refresh-токены остаются на BFF — приложению уходит сессионная cookie." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;align=left;verticalAlign=top;spacingLeft=12;spacingRight=12;spacingTop=8;fontSize=14;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="1450" height="110" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e1" value="вход" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="app">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="cookie-сессия" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="app" target="bff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Code + PKCE, токены только сюда" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="bff" target="keycloak">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="учётная запись" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="keycloak" target="idp1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="учётная запись" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="keycloak" target="idp2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="данные своего пользователя" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;strokeColor=#333333;fontSize=12;fontFamily=Helvetica;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="bff" target="db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
